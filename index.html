@@ -11,13 +11,39 @@
     a{color:inherit;text-decoration:none}.topbar{background:var(--deep);color:#fff;text-align:center;padding:9px 16px;font-size:13px;letter-spacing:.3px}
     header{background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 14px #102f1a12}.nav{max-width:1160px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:23px;font-weight:900;letter-spacing:1.3px;color:var(--deep)}.brand span{color:#80a83c}.navlinks{display:flex;gap:25px;font-size:14px;font-weight:700}.navlinks a:hover{color:var(--green)}
     .hero{max-width:1160px;margin:30px auto 55px;padding:0 22px}.hero-inner{min-height:440px;border-radius:25px;overflow:hidden;display:grid;grid-template-columns:1.05fr .95fr;background:#eaf3e6}.hero-copy{padding:65px 55px;align-self:center}.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(38px,5vw,64px);line-height:1.04;margin:16px 0;color:var(--deep);letter-spacing:-2px}.hero p{font-size:17px;line-height:1.7;color:#52675b;max-width:470px}.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--green);color:#fff;padding:15px 23px;border-radius:999px;font-weight:800;font-size:14px;margin-top:15px;transition:.2s}.btn:hover{background:var(--deep);transform:translateY(-2px)}.hero-image{min-height:380px;background:linear-gradient(90deg,#eaf3e6 0%,transparent 25%),url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=85') center/cover}
-    section{max-width:1160px;margin:0 auto 70px;padding:0 22px}.section-head{text-align:center;margin-bottom:28px}.section-head h2{font-size:34px;color:var(--deep);margin:8px 0}.section-head p{color:var(--muted);margin:0;line-height:1.6}.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.category{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 7px 25px #1833290b}.category img{width:100%;height:175px;object-fit:cover;display:block}.category div{padding:17px}.category h3{margin:0 0 6px;font-size:18px}.category p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+    section{max-width:1160px;margin:0 auto 70px;padding:0 22px}.section-head{text-align:center;margin-bottom:28px}.section-head h2{font-size:34px;color:var(--deep);margin:8px 0}.section-head p{color:var(--muted);margin:0;line-height:1.6}.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.category{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 7px 25px #1833290b;transition:transform .22s ease,box-shadow .22s ease;border:1px solid #edf1e9}.category:hover{transform:translateY(-5px);box-shadow:0 14px 30px #18332918}.category img{width:100%;height:175px;object-fit:cover;display:block}.category div{padding:17px}.category h3{margin:0 0 6px;font-size:18px}.category p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
     .feature{background:#f0f5e9;border-radius:24px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}.feature img{width:100%;height:290px;object-fit:cover;border-radius:17px}.feature h2{font-size:32px;color:var(--deep);margin:10px 0}.feature p{color:var(--muted);line-height:1.7}.feature .btn{margin-top:8px}
     .how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{background:#fff;padding:25px;border-radius:17px}.step b{display:inline-grid;place-items:center;background:var(--lime);color:var(--green);width:38px;height:38px;border-radius:50%;margin-bottom:12px}.step h3{margin:0 0 8px}.step p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
     .contact{background:var(--deep);color:#fff;text-align:center;padding:48px 22px;border-radius:24px}.contact h2{font-size:34px;margin:0 0 10px}.contact p{color:#d8e8dc;line-height:1.6}.contact .btn{background:#fff;color:var(--deep)}footer{background:#0d3826;color:#d7e5db;padding:28px 22px;text-align:center;font-size:13px}footer strong{color:#fff;letter-spacing:1px}
     .float{position:fixed;right:19px;bottom:19px;background:#20b85a;color:#fff;border-radius:999px;padding:14px 19px;font-weight:800;box-shadow:0 8px 25px #0003;z-index:20;font-size:14px}
     @media(max-width:760px){.nav{padding:14px 18px}.navlinks{gap:13px;font-size:12px}.hero-inner{grid-template-columns:1fr}.hero-copy{padding:42px 28px 25px}.hero-image{min-height:250px}.categories{grid-template-columns:repeat(2,1fr);gap:12px}.category img{height:135px}.feature{grid-template-columns:1fr;padding:22px}.feature img{height:220px}.how{grid-template-columns:1fr}.section-head h2{font-size:28px}}
     @media(max-width:390px){.brand{font-size:19px}.navlinks{gap:9px;font-size:11px}.categories{grid-template-columns:1fr 1fr}}
+
+    .price-note{margin:28px auto 0;max-width:900px;background:#fff;border:1px solid #e5ecdf;border-radius:16px;padding:20px 24px;text-align:center;color:var(--muted);line-height:1.65}
+    .cassava-highlight{max-width:1160px;margin:0 auto 70px;padding:0 22px}
+    .cassava-panel{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;background:#edf4e8;border-radius:24px;padding:30px}
+    .cassava-panel img{width:100%;height:300px;object-fit:cover;border-radius:17px}
+    .cassava-panel h2{font-size:32px;color:var(--deep);margin:8px 0 12px}
+    .cassava-panel p{color:#52675b;line-height:1.7}
+    .price-tag{font-size:24px;font-weight:900;color:var(--green);margin:12px 0}
+    @media(max-width:760px){.cassava-panel{grid-template-columns:1fr;padding:20px}.cassava-panel img{height:230px}}
+
+
+    .region-showcase{max-width:1160px;margin:0 auto 70px;padding:0 22px}
+    .region-card{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(120deg,#103f2c 0%,#176b45 62%,#477d3b 100%);color:#fff;padding:38px;display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;box-shadow:0 16px 38px #103f2c20}
+    .region-card:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff20;border-radius:50%;right:-80px;top:-130px;pointer-events:none}
+    .region-copy{position:relative;z-index:1}
+    .region-kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:#d5edbd}
+    .region-card h2{font-size:clamp(30px,4vw,43px);line-height:1.08;margin:12px 0;color:#fff}
+    .region-card p{line-height:1.75;color:#e3f0e6;max-width:590px}
+    .region-stat{background:#ffffff12;border:1px solid #ffffff30;border-radius:22px;padding:28px;text-align:center;position:relative;z-index:1;backdrop-filter:blur(4px)}
+    .region-stat strong{display:block;font-size:clamp(58px,8vw,82px);line-height:1;font-weight:900;color:#e2f4b8}
+    .region-stat span{display:block;font-size:14px;line-height:1.5;margin-top:12px;color:#fff;font-weight:700}
+    .region-stat small{display:block;color:#d5e7d8;margin-top:12px;font-size:11px;line-height:1.5}
+    .region-points{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .region-points span{background:#ffffff16;border:1px solid #ffffff25;border-radius:999px;padding:9px 13px;font-size:12px;font-weight:700;color:#fff}
+    @media(max-width:760px){.region-card{grid-template-columns:1fr;padding:25px}.region-stat{padding:22px}}
+
   </style>
 </head>
 <body>
@@ -25,12 +51,63 @@
   <header><nav class="nav"><a class="brand" href="#home">CEYLON <span>STORE</span></a><div class="navlinks"><a href="#categories">Categories</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav></header>
   <main id="home">
     <div class="hero"><div class="hero-inner"><div class="hero-copy"><div class="eyebrow">Fresh • Local • Sri Lankan</div><h1>Good food.<br>From our island.</h1><p>Discover fresh vegetables, fruits, cassava and authentic Sri Lankan spices. Message us on WhatsApp to place your order.</p><a class="btn" href="https://wa.me/94766301358?text=Hello%20Ceylon%20Store%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener">Order on WhatsApp&nbsp; ↗</a></div><div class="hero-image" role="img" aria-label="Fresh market vegetables"></div></div></div>
-    <section id="categories"><div class="section-head"><div class="eyebrow">Explore our store</div><h2>What are you looking for?</h2><p>Fresh picks and local favourites, all in one place.</p></div><div class="categories">
+    <section id="categories"><div class="section-head"><div class="eyebrow">Explore our store</div><h2>Fresh Sri Lankan Produce</h2><p>Explore fresh Sri Lankan produce selected with care. Availability and prices change with the season and market. Contact us for today’s selection and a quotation.</p></div><div class="categories">
       <article class="category"><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&q=80" alt="Fresh vegetables"><div><h3>Fresh Vegetables</h3><p>Everyday vegetables for your kitchen.</p></div></article>
       <article class="category"><img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=700&q=80" alt="Fresh fruits"><div><h3>Fresh Fruits</h3><p>Seasonal fruits full of natural goodness.</p></div></article>
       <article class="category"><img src="https://images.unsplash.com/photo-1596450514735-111a2fea6d4c?auto=format&fit=crop&w=700&q=80" alt="Cassava roots"><div><h3>Fresh Cassava</h3><p>Quality cassava, freshly harvested when available.</p></div></article>
       <article class="category"><img src="https://images.unsplash.com/photo-1532336414038-cf19250c5757?auto=format&fit=crop&w=700&q=80" alt="Sri Lankan spices"><div><h3>Sri Lankan Spices</h3><p>Bring authentic island flavour to your meals.</p></div></article>
-    </div></section>
+      <article class="category"><img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=700&q=80" alt="Fresh potatoes"><div><h3>Potato</h3><p>Local and imported varieties, subject to availability. Ask for today’s market-based price.</p></div></article>
+      <article class="category"><img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?auto=format&fit=crop&w=700&q=80" alt="Fresh tomatoes"><div><h3>Tomato</h3><p>Fresh tomatoes, with prices depending on daily market conditions and order quantity.</p></div></article>
+      <article class="category"><img src="https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?auto=format&fit=crop&w=700&q=80" alt="Fresh beetroot"><div><h3>Beetroot</h3><p>Fresh seasonal supply. Contact us for availability and current price.</p></div></article>
+      <article class="category"><img src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=700&q=80" alt="Fresh carrots"><div><h3>Carrot</h3><p>Fresh seasonal supply. Contact us for availability and current price.</p></div></article>
+      <article class="category"><img src="https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?auto=format&fit=crop&w=700&q=80" alt="Fresh cabbage"><div><h3>Cabbage</h3><p>Fresh seasonal supply. Contact us for availability and current price.</p></div></article>
+      <article class="category"><img src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=700&q=80" alt="Fresh radish"><div><h3>Radish</h3><p>Fresh seasonal supply. Contact us for availability and current price.</p></div></article>
+      <article class="category"><img src="https://images.unsplash.com/photo-1631954264039-8a3b4a8f4f5a?auto=format&fit=crop&w=700&q=80" alt="Fresh brinjal"><div><h3>Brinjal</h3><p>Fresh seasonal supply. Contact us for availability and current price.</p></div></article>
+      <article class="category"><img src="https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=700&q=80" alt="Fresh capsicum"><div><h3>Capsicum</h3><p>Fresh seasonal supply. Contact us for availability and current price.</p></div></article>
+      <article class="category"><img src="https://images.unsplash.com/photo-1585366119957-e9730b6d0bf0?auto=format&fit=crop&w=700&q=80" alt="Fresh ladies fingers"><div><h3>Ladies’ Fingers</h3><p>Fresh seasonal supply. Contact us for availability and current price.</p></div></article>
+      <article class="category"><img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=700&q=80" alt="Fresh corn"><div><h3>Corn</h3><p>Fresh seasonal supply. Contact us for availability and current price.</p></div></article>
+      <article class="category"><img src="https://images.unsplash.com/photo-1604977042946-1eecc30f269e?auto=format&fit=crop&w=700&q=80" alt="Fresh bitter gourd"><div><h3>Bitter Gourd</h3><p>Fresh seasonal supply. Contact us for availability and current price.</p></div></article>
+    </div>
+      <div class="price-note"><strong>Fair, market-based pricing</strong><br>
+        Vegetable prices are reviewed against current Dambulla wholesale and local market conditions.
+        Prices may vary with season, quality, transport and order quantity. Bulk orders receive a separate quotation.
+        Please message us for the latest confirmed price.
+      </div>
+    </section>
+
+    <section class="region-showcase" id="our-region">
+      <div class="region-card">
+        <div class="region-copy">
+          <div class="region-kicker">Rooted in an agricultural region</div>
+          <h2>From Kalpitiya’s Farming Communities to Your Market</h2>
+          <p>CEYLON STORE is located near Kalpitiya Road, close to the farming communities and the Norochcholai agricultural trading network. We aim to connect fresh local produce with households, retailers, wholesale buyers and export enquiries.</p>
+          <div class="region-points">
+            <span>Farm-linked sourcing</span>
+            <span>Retail & wholesale</span>
+            <span>Bulk enquiries welcome</span>
+            <span>Quality-focused selection</span>
+          </div>
+        </div>
+        <div class="region-stat">
+          <strong>~40%</strong>
+          <span>Reported contribution of the Kalpitiya region to Sri Lanka’s domestic vegetable requirement</span>
+          <small>Based on a published study of the Kalpitiya vegetable sector. This is a regional domestic-demand figure, not an export-market share.</small>
+        </div>
+      </div>
+    </section>
+    <section class="cassava-highlight" id="cassava">
+      <div class="cassava-panel">
+        <img src="https://images.unsplash.com/photo-1596450514735-111a2fea6d4c?auto=format&fit=crop&w=1000&q=85" alt="Fresh cassava roots">
+        <div>
+          <div class="eyebrow">Our flagship product · Fresh from Nuraicholai</div>
+          <h2>Fresh Quality Cassava</h2>
+          <p>Freshly harvested cassava supplied directly from the farm. Quality comes first in every order.</p>
+          <div class="price-tag">LKR 130–180 / kg</div>
+          <p>Final price depends on order quantity and requirements. Bulk orders are welcome. Contact us for a confirmed quotation.</p>
+          <a class="btn" href="https://wa.me/94766301358?text=Hello%20CEYLON%20STORE%2C%20I%20am%20interested%20in%20fresh%20cassava.%20Please%20share%20the%20price%20for%20my%20quantity." target="_blank" rel="noopener">Order Fresh Cassava&nbsp; ↗</a>
+        </div>
+      </div>
+    </section>
     <section id="about"><div class="feature"><img src="https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=1000&q=85" alt="Fresh produce selection"><div><div class="eyebrow">Welcome to Ceylon Store</div><h2>From Sri Lanka, with freshness.</h2><p>We connect you with fresh local produce and much-loved Sri Lankan ingredients. Availability and prices may vary by season. Contact us directly and we will help you with your order.</p><a class="btn" href="https://wa.me/94766301358?text=Hello%20Ceylon%20Store%2C%20please%20share%20your%20available%20products%20and%20prices." target="_blank" rel="noopener">Ask for today's products</a></div></div></section>
     <section><div class="section-head"><div class="eyebrow">Simple ordering</div><h2>Order in 3 easy steps</h2></div><div class="how"><div class="step"><b>1</b><h3>Choose your products</h3><p>Browse our categories and decide what you need.</p></div><div class="step"><b>2</b><h3>Message us</h3><p>Tap the WhatsApp button and tell us your order.</p></div><div class="step"><b>3</b><h3>Confirm your order</h3><p>We'll reply to confirm availability, price and delivery details.</p></div></div></section>
     <section id="contact"><div class="contact"><div class="eyebrow" style="color:#bfe6c7">We're just a message away</div><h2>Ready to order?</h2><p>Contact Ceylon Store on WhatsApp for product availability and prices.</p><a class="btn" href="https://wa.me/94766301358?text=Hello%20Ceylon%20Store%2C%20I%20would%20like%20to%20know%20more." target="_blank" rel="noopener">Chat on WhatsApp&nbsp; ↗</a></div></section>
