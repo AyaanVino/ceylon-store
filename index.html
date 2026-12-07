@@ -93,4 +93,99 @@ function removeItem(i){delete cart[i];renderCart()}
 function placeOrder(){const name=document.getElementById("customer").value.trim(),phone=document.getElementById("phone").value.trim(),address=document.getElementById("address").value.trim(),payment=document.getElementById("payment").value,note=document.getElementById("note").value.trim();if(!Object.keys(cart).length){alert("Please add products to your cart.");return}if(!name||!phone||!address){alert("Please enter your name, phone number and delivery address.");return}let total=0,lines=Object.keys(cart).map(k=>{const p=products[k],q=cart[k],sub=q*p.price;total+=sub;return `• ${p.name}: ${q} kg × ${money(p.price)} = ${money(sub)}`});const msg=`CEYLON STORE - NEW ORDER%0A%0ACustomer: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0AAddress: ${encodeURIComponent(address)}%0A%0A${encodeURIComponent(lines.join("\n"))}%0A%0AEstimated Total: ${encodeURIComponent(money(total))}%0APayment: ${encodeURIComponent(payment)}%0ANote: ${encodeURIComponent(note||"None")}%0A%0APlease confirm availability, final price and delivery.`;window.open("https://wa.me/94766301358?text="+msg,"_blank")}
 renderProducts();renderCart();
 </script>
+</body></html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173d2b">
+<title>CEYLON STORE | Vegetables, Fruits & Export Produce</title>
+<style>
+:root{--green:#173d2b;--green2:#286342;--cream:#f7f7ef;--gold:#e9b84c;--ink:#1d2a22;--muted:#68756c;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink)}
+header{background:var(--green);color:white;padding:18px 16px;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #0002}
+.nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;letter-spacing:1.5px;font-size:20px}.tag{font-size:11px;color:#dce9df;margin-top:4px}
+button{border:0;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}.cartbtn{background:var(--gold);color:#263322}
+.hero{background:linear-gradient(120deg,#173d2b,#39734c);color:#fff;padding:44px 18px}.hero-inner{max-width:1100px;margin:auto}.eyebrow{color:#f4d58a;text-transform:uppercase;font-size:12px;letter-spacing:2px;font-weight:bold}.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.06;margin:12px 0}.hero p{max-width:620px;line-height:1.6;color:#e6eee8}.hero .cta{background:var(--gold);color:#243326;margin-top:8px}
+main{max-width:1100px;margin:30px auto;padding:0 16px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}.sectionhead h2{margin:0;color:var(--green);font-size:26px}.hint{font-size:13px;color:var(--muted);margin:8px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 3px 14px #183d2b12;border:1px solid #e6eade}.pic{height:145px;background:#e6eddf;display:grid;place-items:center;font-size:64px}.info{padding:14px}.info h3{margin:0 0 7px;font-size:17px}.price{font-weight:800;color:var(--green2);font-size:18px}.unit{font-size:12px;color:var(--muted);font-weight:400}.controls{display:flex;gap:8px;margin-top:12px;align-items:center}.controls input{width:70px;padding:9px;border:1px solid #ccd6ca;border-radius:8px}.add{background:var(--green2);color:#fff;flex:1}
+.panel{background:white;border-radius:16px;padding:18px;margin:28px 0;box-shadow:0 3px 14px #183d2b12}.panel h2{margin:0 0 14px;color:var(--green)}.empty{color:var(--muted);font-size:14px}.cartline{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #edf0e9;font-size:14px}.remove{background:#f5e8e5;color:#9b3829;padding:5px 9px}.total{font-size:20px;font-weight:900;text-align:right;margin-top:14px}.checkout{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}.checkout input,.checkout textarea,.checkout select{width:100%;padding:12px;border:1px solid #cfd8ce;border-radius:9px;font:inherit;background:white}.checkout textarea{min-height:78px;resize:vertical}.wide{grid-column:1/-1}.place{background:#1e7b45;color:white;width:100%;font-size:16px;padding:14px}.banknote{background:#f5f4e9;padding:12px;border-radius:10px;font-size:13px;line-height:1.5;margin-top:10px}
+footer{background:var(--green);color:#e6eee8;text-align:center;padding:24px 16px;font-size:13px;line-height:1.7}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pic{height:112px;font-size:48px}.info{padding:10px}.info h3{font-size:15px}.price{font-size:16px}.controls{gap:5px}.controls input{width:55px;padding:8px}.add{padding:9px 6px;font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div><div class="brand">CEYLON STORE</div><div class="tag">FRESH • LOCAL • SRI LANKAN</div></div><button class="cartbtn" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">🛒 Cart (<span id="count">0</span>)</button></div></header>
+<section class="hero"><div class="hero-inner"><div class="eyebrow">Fresh from Sri Lanka</div><h1>Good food.<br>From our island.</h1><p>Shop fresh vegetables, fruits, and Sri Lankan export-demand produce. Add your items to the cart and send your order directly to CEYLON STORE.</p><button class="cta" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop products ↓</button></div></section>
+<main>
+<div class="sectionhead"><h2 id="products">Shop Fresh Produce</h2><span class="unit">Sample prices (LKR)</span></div>
+<p class="hint">Browse our three sections: Vegetables, Fresh Fruits, and Export & Bulk Demand Products. Prices below are draft sample prices only; please confirm current rates and availability with us before ordering.</p>
+<div id="categoryFilters" class="controls" style="flex-wrap:wrap;margin:12px 0 18px"></div><div class="grid" id="productGrid"></div>
+<section class="panel" id="cart"><h2>🛒 Your Shopping Cart</h2><div id="cartItems" class="empty">Your cart is empty. Add some fresh products!</div><div class="total" id="total">Total: LKR 0</div>
+<h2 style="margin-top:24px">Delivery & Payment Details</h2>
+<div class="checkout">
+<input id="customer" placeholder="Customer name *" autocomplete="name">
+<input id="phone" placeholder="Phone number *" inputmode="tel" autocomplete="tel">
+<input id="address" class="wide" placeholder="Delivery address *" autocomplete="street-address">
+<select id="payment" class="wide"><option value="Cash on Delivery">Cash on Delivery</option><option value="Bank Transfer">Bank Transfer</option></select>
+<textarea id="note" class="wide" placeholder="Additional note (optional)"></textarea>
+<div class="banknote wide" id="bankNote">For Bank Transfer, CEYLON STORE will share the bank details and confirm your order. Please send the payment slip after transfer. For Cash on Delivery, pay when your order is delivered.</div>
+<button class="place wide" onclick="placeOrder()">Place Order via WhatsApp</button>
+</div></section>
+<p class="hint">Export-demand products such as mango leaves, curry leaves, banana leaves, banana flower and banana stem are listed for enquiry only. Availability, quality requirements and export suitability must be confirmed before accepting orders.</p>
+</main>
+<footer><strong>CEYLON STORE</strong><br>Fresh from Sri Lanka · Nuraicholai, Puttalam<br>WhatsApp: +94 766 301 358</footer>
+<script>
+const products=[
+{name:"Fresh Cassava",price:150,unit:"kg",emoji:"🥔",category:"Vegetables",note:"LKR 130–180/kg depending on quantity"},
+{name:"Potato",price:350,unit:"kg",emoji:"🥔",category:"Vegetables"},
+{name:"Tomato",price:600,unit:"kg",emoji:"🍅",category:"Vegetables"},
+{name:"Beetroot",price:700,unit:"kg",emoji:"🫜",category:"Vegetables"},
+{name:"Cabbage",price:750,unit:"kg",emoji:"🥬",category:"Vegetables"},
+{name:"Carrot",price:800,unit:"kg",emoji:"🥕",category:"Vegetables"},
+{name:"Radish",price:500,unit:"kg",emoji:"🌱",category:"Vegetables"},
+{name:"Brinjal",price:500,unit:"kg",emoji:"🍆",category:"Vegetables"},
+{name:"Capsicum",price:950,unit:"kg",emoji:"🫑",category:"Vegetables"},
+{name:"Ladies’ Fingers",price:350,unit:"kg",emoji:"🌿",category:"Vegetables"},
+{name:"Corn",price:400,unit:"kg",emoji:"🌽",category:"Vegetables"},
+{name:"Bitter Gourd",price:750,unit:"kg",emoji:"🥒",category:"Vegetables"},
+{name:"Red Onion",price:650,unit:"kg",emoji:"🧅",category:"Vegetables"},
+{name:"Green Chilli",price:700,unit:"kg",emoji:"🌶️",category:"Vegetables"},
+{name:"Cucumber",price:350,unit:"kg",emoji:"🥒",category:"Vegetables"},
+{name:"Long Beans",price:500,unit:"kg",emoji:"🫘",category:"Vegetables"},
+{name:"Cauliflower",price:850,unit:"kg",emoji:"🥦",category:"Vegetables"},
+{name:"Papaya",price:350,unit:"kg",emoji:"🍈",category:"Fresh Fruits"},
+{name:"Guava",price:500,unit:"kg",emoji:"🍐",category:"Fresh Fruits"},
+{name:"Pomegranate",price:1200,unit:"kg",emoji:"🍎",category:"Fresh Fruits"},
+{name:"Watermelon",price:250,unit:"kg",emoji:"🍉",category:"Fresh Fruits"},
+{name:"Sweet Melon",price:400,unit:"kg",emoji:"🍈",category:"Fresh Fruits"},
+{name:"Banana",price:300,unit:"kg",emoji:"🍌",category:"Fresh Fruits"},
+{name:"Mango",price:650,unit:"kg",emoji:"🥭",category:"Fresh Fruits"},
+{name:"Banana (Plantain varieties)",price:0,unit:"enquiry",emoji:"🍌",category:"Fresh Fruits",note:"Variety and quantity-based quotation"},
+{name:"Pineapple",price:450,unit:"piece",emoji:"🍍",category:"Fresh Fruits"},
+{name:"Coconut",price:180,unit:"piece",emoji:"🥥",category:"Export & Bulk Demand Products"},
+{name:"Mango Leaves",price:0,unit:"enquiry",emoji:"🌿",category:"Export & Bulk Demand Products",note:"Fresh leaves — bulk enquiry"},
+{name:"Curry Leaves",price:0,unit:"enquiry",emoji:"🍃",category:"Export & Bulk Demand Products",note:"Freshly harvested — bulk enquiry"},
+{name:"Banana Leaves",price:0,unit:"enquiry",emoji:"🌱",category:"Export & Bulk Demand Products",note:"Fresh leaves — quantity-based quotation"},
+{name:"Banana Flower",price:0,unit:"enquiry",emoji:"🌺",category:"Export & Bulk Demand Products",note:"Availability by season"},
+{name:"Banana Stem",price:0,unit:"enquiry",emoji:"🌿",category:"Export & Bulk Demand Products",note:"Fresh stem — bulk enquiry"},
+{name:"Banana Plant",price:0,unit:"enquiry",emoji:"🌴",category:"Export & Bulk Demand Products",note:"Plants / whole plant enquiries"},
+{name:"Coconut Products",price:0,unit:"enquiry",emoji:"🥥",category:"Export & Bulk Demand Products",note:"Wholesale / export enquiry — ask for price"},
+{name:"Dried Fish",price:0,unit:"enquiry",emoji:"🐟",category:"Export & Bulk Demand Products",note:"Selected varieties — ask for availability and price"},
+{name:"Fresh Produce Export Orders",price:0,unit:"enquiry",emoji:"📦",category:"Export & Bulk Demand Products",note:"Bulk quantities, grading and packing by enquiry"}
+];
+const cart={}; let activeCategory="All";
+const money=n=>"LKR "+Number(n).toLocaleString("en-LK");
+function renderProducts(){
+ const cats=["All","Vegetables","Fresh Fruits","Export & Bulk Demand Products"];
+ document.getElementById("categoryFilters").innerHTML=cats.map(c=>`<button onclick="activeCategory=${JSON.stringify(c)};renderProducts()" style="background:${activeCategory===c?'#173d2b':'#e6eddf'};color:${activeCategory===c?'white':'#173d2b'}">${c}</button>`).join("");
+ const shown=products.map((p,i)=>({...p,index:i})).filter(p=>activeCategory==="All"||p.category===activeCategory);
+ document.getElementById("productGrid").innerHTML=shown.map(p=>`<article class="card"><div class="pic">${p.emoji}</div><div class="info"><div class="unit">${p.category}</div><h3>${p.name}</h3>${p.price>0?`<div class="price">${money(p.price)} <span class="unit">/ ${p.unit}</span></div>`:`<div class="price">Price on enquiry</div>`}${p.note?`<div class="unit">${p.note}</div>`:""}<div class="controls"><input id="qty${p.index}" type="number" min="0.25" step="0.25" value="1" aria-label="Quantity"><button class="add" onclick="addToCart(${p.index})">Add to Cart</button></div></div></article>`).join("");
+}
+function addToCart(i){const q=parseFloat(document.getElementById("qty"+i).value);if(!q||q<=0){alert("Please enter a valid quantity.");return}if(products[i].price===0){alert("Please contact us on WhatsApp for availability and a quotation for this item.");return}cart[i]=(cart[i]||0)+q;renderCart()}
+function renderCart(){let count=0,total=0,html="";Object.keys(cart).forEach(k=>{const i=Number(k),q=cart[k],p=products[i],sub=q*p.price;count+=q;total+=sub;html+=`<div class="cartline"><div><strong>${p.name}</strong><br>${q} kg × ${money(p.price)}</div><div style="text-align:right"><strong>${money(sub)}</strong><br><button class="remove" onclick="removeItem(${i})">Remove</button></div></div>`});document.getElementById("cartItems").innerHTML=html||'<div class="empty">Your cart is empty. Add some fresh products!</div>';document.getElementById("total").textContent="Total: "+money(total);document.getElementById("count").textContent=count}
+function removeItem(i){delete cart[i];renderCart()}
+function placeOrder(){const name=document.getElementById("customer").value.trim(),phone=document.getElementById("phone").value.trim(),address=document.getElementById("address").value.trim(),payment=document.getElementById("payment").value,note=document.getElementById("note").value.trim();if(!Object.keys(cart).length){alert("Please add products to your cart.");return}if(!name||!phone||!address){alert("Please enter your name, phone number and delivery address.");return}let total=0,lines=Object.keys(cart).map(k=>{const p=products[k],q=cart[k],sub=q*p.price;total+=sub;return `• ${p.name}: ${q} kg × ${money(p.price)} = ${money(sub)}`});const msg=`CEYLON STORE - NEW ORDER%0A%0ACustomer: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0AAddress: ${encodeURIComponent(address)}%0A%0A${encodeURIComponent(lines.join("\n"))}%0A%0AEstimated Total: ${encodeURIComponent(money(total))}%0APayment: ${encodeURIComponent(payment)}%0ANote: ${encodeURIComponent(note||"None")}%0A%0APlease confirm availability, final price and delivery.`;window.open("https://wa.me/94766301358?text="+msg,"_blank")}
+renderProducts();renderCart();
+</script>
 </body></html>
